@@ -2,7 +2,7 @@
 
 class Reizoko_tab_organizer_ext
 {
-	public $version = '1.0.0';
+	public $version = '1.0.1';
 	public $settings = array();
 
 	public function activate_extension()
@@ -70,6 +70,9 @@ class Reizoko_tab_organizer_ext
 			$entry = ee('Model')->get('ChannelEntry', $entry_id)->fields('entry_id', 'channel_id')->first();
 			$channel_id = $entry ? (int) $entry->channel_id : 0;
 		}
+
+		// The script endpoint does not start a session by itself.
+		ee()->load->library('session');
 
 		if ( ! $channel_id || ! ee()->session->userdata('member_id'))
 		{
